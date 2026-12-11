@@ -12,13 +12,23 @@
     <style>
         .karta-hra {
             cursor: pointer;
-            border: 4px solid transparent;
+            border: 4px solid #dee2e6;
+            transition: transform 0.15s, border-color 0.2s;
+        }
+        .karta-hra:hover {
+            transform: scale(1.03);
         }
         .karta-spravne {
             border-color: green;
+            background-color: #d1e7dd;
         }
         .karta-spatne {
             border-color: red;
+            background-color: #f8d7da;
+        }
+        .karta-hra img {
+            height: 180px;
+            object-fit: cover;
         }
         button {
             padding: 20px 40px;
@@ -26,6 +36,7 @@
             border-radius: 5px;
             border: 0;
             background: linear-gradient(45deg, rgb(74, 155, 74), rgb(0, 255, 0));
+            font-weight: bold;
         }
     </style>
 </head>
@@ -71,15 +82,63 @@
         <!-- nějak udělat konec hry -->
         <div id="konec-hry" class="alert alert-danger d-none">
             <h2>Konec hry!</h2>
-            <p>Celkové skóre: <strong>0</strong></p>
-            <button>Hrát znovu</button>
+            <p>Celkové skóre: <strong id="konecne-skore">0</strong></p>
+            <button id="btn-restart">Hrát znovu</button>
         </div>
     </div>
 
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 
     <script>
-        // muj JavaScript 
+        const databaze = {
+            jidlo: {
+                ovoce: [
+                    { nazev: "Jablko", img: "img/jablko.jpg" },
+                    { nazev: "Banán", img: "img/banan.jpg" },
+                    { nazev: "Broskev", img: "img/broskev.jpg" },
+                    { nazev: "Fík", img: "img/fik.jpg" },
+                    { nazev: "Rajce", img: "img/rajce.jpg"}
+                ],
+                zelenina: [
+                    { nazev: "Meloun", img: "img/meloun.jpg" },
+                    { nazev: "Dýně", img: "img/dyne.jpg" },
+                    { nazev: "Cibule", img: "img/cibule.jpg" },
+                    { nazev: "Česnek", img: "img/cesnek.jpg" },
+                    { nazev: "Brambora", img: "img/brambora.jpg"}
+                ]
+            }
+        };
+
+
+        let skore = 0;
+        let zivoty = 3;
+        let aktivniSada = "jidlo";
+        let muzeKlikat = false;
+
+        const elHerniPlocha = document.getElementById("herni-plocha");
+        const elSkore = document.getElementById("skore");
+        const elZivoty = document.getElementById("zivoty");
+        const elKonecHry = document.getElementById("konec-hry");
+        const elKonecneSkore = document.getElementById("konecne-skore");
+        const btnStart = document.getElementById("btn-start");
+        const btnRestart = document.getElementById("btn-restart");
+
+        function zamichej(pole) {
+            return pole.sort(() => Math.random() - 0.5);
+        }
+
+        function spustHru() {
+            const vybranyRadio = document.querySelector('input[name="sada"]:checked');
+            aktivniSada = vybranyRadio.value;
+
+            skore = 0;
+            zivoty = 3;
+            aktualizujStats();
+
+            elKonecHry.classList.add("d-none");
+            dalsiKolo();
+        }
+
     </script>
 </body>
 </html>
