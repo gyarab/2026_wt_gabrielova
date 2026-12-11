@@ -119,4 +119,4 @@ Hráč si na začátku zvolí jednu ze 3 připravených sad:
 ## 4. Zdroje
 
 - **Návody, kód:** Materiály z výuky, MDN Web Docs
-- **AI nástroje:** Google Gemini – pomoc s návrhem herní logiky (příprava kola, vyhodnocení odpovědi hráče, okno pro konec hry)
+- **AI nástroje:** Google Gemini – pomoc s návrhem herní logiky (příprava kola, vyhodnocení odpovědi hráče, okno pro konec hry, výběr sady)
